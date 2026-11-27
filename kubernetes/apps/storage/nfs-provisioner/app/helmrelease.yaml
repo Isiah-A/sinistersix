@@ -14,13 +14,29 @@ spec:
         namespace: storage
   interval: 1h
   values:
-    persistence:
-      enabled: true
-      storageClass: "-"
-      size: 1900Gi
-    storageClass:
-      create: true
-      name: nfs-media
-      defaultClass: false
-    nodeSelector:
-      kubernetes.io/hostname: k8s-worker-media
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: StatefulSet
+              name: nfs-server-provisioner
+            patch: |
+              - op: add
+                path: /spec/template/spec/containers/0/livenessProbe
+                value:
+                  exec:
+                    command: ["sh", "-c", "showmount -e localhost"]
+                  initialDelaySeconds: 120
+                  periodSeconds: 60
+                  timeoutSeconds: 15
+                  failureThreshold: 3
+  persistence:
+    enabled: true
+    storageClass: "-"
+    size: 1900Gi
+  storageClass:
+    create: true
+    name: nfs-media
+    defaultClass: false
+  nodeSelector:
+    kubernetes.io/hostname: k8s-worker-media
