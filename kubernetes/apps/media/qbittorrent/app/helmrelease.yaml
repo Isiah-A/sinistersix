@@ -16,7 +16,7 @@ spec:
           gluetun:
             image:
               repository: docker.io/qmcgaw/gluetun
-              tag: 3.41.4-rc2
+              tag: v3.41.3
             env:
               VPN_SERVICE_PROVIDER: airvpn
               DNS_UPSTREAM_PLAIN_ADDRESSES: "10.128.0.1:53"
