@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: lscr.io/linuxserver/sonarr
-              tag: latest
+              tag: 4.0.20.3014
             env:
               PUID: "568"
               PGID: "568"
