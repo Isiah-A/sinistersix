@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: lscr.io/linuxserver/jellyfin
-              tag: v12.4
+              tag: 12.4ubu2604-ls61
             env:
               PUID: "568"
               PGID: "568"

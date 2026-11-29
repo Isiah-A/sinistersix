@@ -18,7 +18,7 @@ spec:
           plugin-fetch:
             image:
               repository: docker.io/curlimages/curl
-              tag: latest
+              tag: 8.23.0
             command:
               - sh
               - -c
@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/navidrome/navidrome
-              tag: v0.64.2
+              tag: 0.64.2
             env:
               TZ: "America/New_York"
               ND_MUSICFOLDER: /music
