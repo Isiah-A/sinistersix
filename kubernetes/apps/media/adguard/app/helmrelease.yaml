@@ -16,7 +16,7 @@ spec:
           app:
             image:
               repository: adguard/adguardhome
-              tag: latest
+              tag: v1.0.0
             resources:
               requests:
                 cpu: 50m

@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/navidrome/navidrome
-              tag: latest
+              tag: v0.64.2
             env:
               TZ: "America/New_York"
               ND_MUSICFOLDER: /music

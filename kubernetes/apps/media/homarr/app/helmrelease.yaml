@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/homarr-labs/homarr
-              tag: latest
+              tag: v2.15.0
             envFrom:
               - secretRef:
                   name: homarr-secret
