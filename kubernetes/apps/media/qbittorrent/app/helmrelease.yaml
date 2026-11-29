@@ -16,7 +16,7 @@ spec:
           gluetun:
             image:
               repository: docker.io/qmcgaw/gluetun
-              tag: 5.3.1
+              tag: 3.41.4-rc2
             env:
               VPN_SERVICE_PROVIDER: airvpn
               DNS_UPSTREAM_PLAIN_ADDRESSES: "10.128.0.1:53"
@@ -58,7 +58,7 @@ spec:
           nzbget:
             image:
               repository: lscr.io/linuxserver/nzbget
-              tag: 26.3
+              tag: v26.3-ls274
             env:
               PUID: "568"
               PGID: "568"
