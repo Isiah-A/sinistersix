@@ -52,7 +52,7 @@ spec:
           - backendRefs:
               - identifier: app
                 port: 80
-        persistence:
+    persistence:
       work:
         existingClaim: adguard-work-lh
         globalMounts:
