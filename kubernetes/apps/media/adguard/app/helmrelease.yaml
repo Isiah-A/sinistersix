@@ -52,18 +52,12 @@ spec:
           - backendRefs:
               - identifier: app
                 port: 80
-    persistence:
+        persistence:
       work:
-        type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        size: 1Gi
-        storageClass: nfs-media
+        existingClaim: adguard-work-lh
         globalMounts:
           - path: /opt/adguardhome/work
       conf:
-        type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        size: 500Mi
-        storageClass: nfs-media
+        existingClaim: adguard-conf-lh
         globalMounts:
           - path: /opt/adguardhome/conf
