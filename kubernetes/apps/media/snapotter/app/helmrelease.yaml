@@ -1,0 +1,99 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: snapotter
+  namespace: media
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: snapotter
+  interval: 1h
+  values:
+    controllers:
+      snapotter:
+        containers:
+          app:
+            image:
+              repository: docker.io/snapotter/snapotter
+              tag: 2.3.0
+            env:
+              DATABASE_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: snapotter-secret
+                    key: DATABASE_URL
+              REDIS_URL: redis://snapotter-redis:6379
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 4Gi
+      postgres:
+        containers:
+          app:
+            image:
+              repository: docker.io/library/postgres
+              tag: 17.12-alpine
+            envFrom:
+              - secretRef:
+                  name: snapotter-secret
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+      redis:
+        containers:
+          app:
+            image:
+              repository: docker.io/library/redis
+              tag: 8.8.4
+            resources:
+              requests:
+                cpu: 25m
+                memory: 64Mi
+              limits:
+                memory: 512Mi
+    service:
+      app:
+        controller: snapotter
+        ports:
+          http:
+            port: 1349
+      postgres:
+        controller: postgres
+        ports:
+          postgres:
+            port: 5432
+      redis:
+        controller: redis
+        ports:
+          redis:
+            port: 6379
+    route:
+      app:
+        hostnames:
+          - "snapotter.niyza.org"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 1349
+    persistence:
+      data:
+        existingClaim: snapotter-data
+        advancedMounts:
+          snapotter:
+            app:
+              - path: /data
+      pgdata:
+        existingClaim: snapotter-postgres
+        advancedMounts:
+          postgres:
+            app:
+              - path: /var/lib/postgresql/data
