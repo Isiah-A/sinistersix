@@ -2,7 +2,7 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
-  name: netbootxzy
+  name: netbootxyz
   namespace: media
 spec:
   interval: 1h
