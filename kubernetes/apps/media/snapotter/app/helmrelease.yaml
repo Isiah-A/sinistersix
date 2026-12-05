@@ -52,7 +52,7 @@ spec:
           app:
             image:
               repository: docker.io/library/redis
-              tag: 8.8.4
+              tag: 8.12.1
             resources:
               requests:
                 cpu: 25m
