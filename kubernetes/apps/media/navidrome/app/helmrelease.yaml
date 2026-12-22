@@ -18,7 +18,7 @@ spec:
           plugin-fetch:
             image:
               repository: docker.io/curlimages/curl
-              tag: 8.23.0
+              tag: 8.24.0
             command:
               - sh
               - -c
